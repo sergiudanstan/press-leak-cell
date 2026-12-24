@@ -1,6 +1,6 @@
 {
   "name": "press-leak-cell",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Browser demo of a bushing press-fit and pressure-decay leak-test cell: Epson T3 SCARA, FabKit pneumatic gantry and more pneumatics",
   "license": "MIT",
