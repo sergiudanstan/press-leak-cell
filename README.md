@@ -1,12 +1,33 @@
 # Press-fit + leak-test cell — Epson T3, FabKit pneumatic gantry and press
 
+[![CI](https://github.com/sergiudanstan/press-leak-cell/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/press-leak-cell/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sergiudanstan/press-leak-cell/actions/workflows/codeql.yml/badge.svg)](https://github.com/sergiudanstan/press-leak-cell/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/press-leak-cell/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/press-leak-cell)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+
 Interactive browser demo of an assembly-and-test cell on a 1.6 × 0.8 m table: the FabKit M1 pneumatic
 X/Z gantry loads housings into a shuttle fixture, an **Epson T3-401S** with a dual tool inserts a bushing,
 a C-frame pneumatic press seats it, a **pressure-decay leak test** checks the housing, and the robot sorts the
 parts into a tray or a reject bin. Air view, electrical view, live ISO 1219 diagram, P&ID, PLC and robot I/O,
 SPEL+ listing, leak-test chart, quiz, run log and five runs with faults.
 
-**Live:** https://sergiudanstan.github.io/press-leak-cell/
+**[Launch the press-fit and leak-test demo](https://sergiudanstan.github.io/press-leak-cell/)** · [Releases](https://github.com/sergiudanstan/press-leak-cell/releases)
+
+> Educational browser simulation. The modeled press, leakage measurements, thresholds, diagrams, PLC examples and safeguards are not calibrated pressure tests, physical commissioning instructions or machine safety validation.
+
+## Assembly and inspection workflow
+
+```mermaid
+flowchart LR
+  A[Housing feed] --> B[Virtual gantry and fixture]
+  B --> C[Simulated bushing insert and press]
+  C --> D[Modeled leak test]
+  D -->|Pass| E[Good tray]
+  D -->|Fail| F[Reject bin]
+```
+
+## Quick start
 
 Locally: open `Open demo.command` (macOS), or run `python3 -m http.server 8796 --bind 127.0.0.1` in this folder and visit
 http://127.0.0.1:8796/. Tests: `npm ci --ignore-scripts && npm test && npm run test:smoke` (see CONTRIBUTING.md).
